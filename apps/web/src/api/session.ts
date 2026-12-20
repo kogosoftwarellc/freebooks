@@ -1,4 +1,5 @@
-export type User = { name: string, email: string }
+import type { SetupState, SetupCommand } from '../../../../packages/shared/src/setup.ts'
+export type User = { name: string, email: string, setup: SetupState | null }
 
 export async function currentUser(): Promise<User | null> {
   const response = await fetch('/api/me')
@@ -13,7 +14,7 @@ export async function needsSetup(): Promise<boolean> {
   return (await response.json()).required
 }
 
-export function post(path: string, data: Record<string, string | boolean>) {
+export function post(path: string, data: Record<string, string | boolean> | SetupCommand) {
   return fetch('/api/' + path, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

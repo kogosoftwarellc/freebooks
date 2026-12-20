@@ -1,3 +1,4 @@
+import { BusinessSetup } from '../setup/BusinessSetup.tsx'
 import { useState, useEffect, type FormEvent, type ReactNode } from 'react'
 import { Link, useLoaderData, useLocation, useNavigate, useRevalidator } from 'react-router'
 import { post, type User } from '../../api/session.ts'
@@ -88,12 +89,12 @@ function Form({ path, user }: { path: string, user: User | null }) {
   </>
 
   return <>
-    <h1>{title}</h1>
-    {home && <p><strong>{user?.name}</strong><br/>{user?.email}</p>}
+    {home && user?.setup ? <BusinessSetup setup={user.setup} /> : <h1>{title}</h1>}
+    {home && <p className="identity"><strong>{user?.name}</strong><br/>{user?.email}</p>}
     {setup && <p>The first account administers this FreeBooks instance.</p>}
     {path === '/login' && <p>Sign in to your FreeBooks account.</p>}
     {state?.message && <p role="status">{state.message}</p>}
-    <form onSubmit={submit}>
+    <form className={home ? "logout" : undefined} onSubmit={submit}>
       {setup && <label>Full name<input name="name" autoComplete="name" required maxLength={100} /></label>}
       {!home && !change && <label>Email address<input type="email" name="email" autoComplete="username" required maxLength={254}/></label>}
       {recover && <label>Recovery code<input name="code" required autoComplete="off" spellCheck={false}/></label>}

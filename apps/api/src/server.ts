@@ -7,6 +7,7 @@ import { hashPassword } from 'better-auth/crypto'
 import { fromNodeHeaders, toNodeHandler } from 'better-auth/node'
 import { z } from 'zod'
 import { openMigratedDatabase } from '../../../packages/db-sqlite/src/migrate.ts'
+import { setupStore } from '../../../packages/db-sqlite/src/setup.ts'
 import { identityStore } from '../../../packages/db-sqlite/src/identity.ts'
 
 function localSecret() {
@@ -71,11 +72,39 @@ app.post('/api/recover', async (req, res) => {
   const { email, password, code } = parsed.data
   res.sendStatus(identity.recover(email, digest(code), await hashPassword(password)) ? 204 : 400)
 })
+const businessSetup = setupStore(db)
+const currencies = Intl.supportedValuesOf('currency')
+const setupCommand = z.discriminatedUnion('step', [
+  z.object({
+    step: z.literal('organization'),
+    business: z.object({
+      name: z.string().trim().min(1).max(150),
+      currency: z.string().refine(value => currencies.includes(value)),
+      timezone: z.string().min(1).max(100).refine(timeZone => {
+        try {
+          return !/^[+-]/.test(timeZone) && Boolean(new Intl.DateTimeFormat('en', { timeZone }))
+        } catch {
+          return false
+        }
+      }),
+      month: z.number().int().min(1).max(12),
+      basis: z.enum(['cash', 'accrual']).default('cash'),
+    }),
+  }),
+  z.object({ step: z.literal('chart'), id: z.uuid() }),
+])
+app.post('/api/first-run', async (req, res) => {
+  const session = await auth.api.getSession({ headers: fromNodeHeaders(req.headers) })
+  if (!session) return res.sendStatus(401)
+  const command = setupCommand.safeParse(req.body)
+  if (!command.success) return res.sendStatus(400)
+  res.sendStatus(businessSetup.advance(session.user.id, command.data))
+})
 app.get('/api/me', async (req, res) => {
   const session = await auth.api.getSession({ headers: fromNodeHeaders(req.headers) })
   if (!session) return res.sendStatus(401)
   const { name, email } = session.user
-  res.json({ name, email })
+  res.json({ name, email, setup: businessSetup.read(session.user.id) })
 })
 app.use('/api', (_req, res) => res.sendStatus(404))
 const errors: express.ErrorRequestHandler = (error, _req, res, _next) => {
@@ -88,7 +117,7 @@ if (process.argv.includes('--dev')) {
   const { createServer } = await import('vite')
   const vite = await createServer({
     root,
-    server: { middlewareMode: true, hmr: false, fs: { allow: [root, resolve('node_modules')] } },
+    server: { middlewareMode: true, hmr: false, fs: { allow: [root, resolve('packages/shared/src'), resolve('node_modules')] } },
   })
   app.use(vite.middlewares)
 } else {

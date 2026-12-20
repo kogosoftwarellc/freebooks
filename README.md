@@ -12,7 +12,11 @@ npm ci
 npm run dev
 ```
 
-Open [FreeBooks](http://127.0.0.1:3000). On an empty instance, create the administrator account, save the single-use recovery code somewhere private, then sign in. The first successful registration closes setup. Existing users can sign in, change their password or sign out. Recovery consumes the code and invalidates existing sessions. Invitations, replacement recovery codes and organization setup are pending.
+Open [FreeBooks](http://127.0.0.1:3000). On an empty instance, create the administrator account, save the single-use recovery code somewhere private, then sign in. The first successful registration closes public registration. Existing users can sign in, change their password or sign out. Recovery consumes the code and invalidates existing sessions. Invitations and replacement recovery codes are pending.
+
+After signing in, the first administrator sets the business name, time zone, currency, fiscal start month and accounting basis. The wizard defaults to the browser time zone, USD, January and cash accounting. Check these before saving. Settings editing is pending.
+
+Saving creates one organization and its owner membership. If interrupted, sign in again to resume at the account review. Confirm to create Cash, Checking, Accounts Receivable, Accounts Payable, Owner Equity, Service Revenue and General Expense. These accounts start at zero. No opening journal is posted.
 
 The Express server binds to loopback and serves the React app and API together. Use the exact address printed at startup. It automatically migrates `freebooks.sqlite` in the project root. Back up existing books before starting. Set `FREEBOOKS_DB` to use another file and `PORT` to change the port. The optional `.env` file may set these variables and `BETTER_AUTH_SECRET`. Otherwise the server generates a local signing secret in `.freebooks-secret`. Keep that file private and outside the web root.
 

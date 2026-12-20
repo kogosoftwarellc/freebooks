@@ -18,3 +18,17 @@ footer:not(:empty) { margin-top:22px; text-align:center }
 a { color:#185748; text-underline-offset:4px }
 [role=alert] { color:#952b22; font-size:14px }
 code { margin:22px 0; background:#f0f5ee; font-family:monospace; user-select:all }
+section:has(.step) { width:min(540px,calc(100vw - 36px)) }
+.step { color:#226551; font-size:13px; font-weight:650; margin-bottom:8px }
+select { width:100%; font:400 16px system-ui; margin-top:6px; padding:12px 8px; border-radius:9px; border:1px solid #b6c6bd; background:white; color:inherit }
+.pair { display:grid; grid-template-columns:2fr 3fr; gap:16px }
+.pair label { min-width:0 }
+h2 { font-size:18px; margin:24px 0 10px }
+.chart { margin:0; padding:0; list-style:none }
+.chart li { display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid #e3ebe6; font-size:14px }
+.chart span { font-variant-numeric:tabular-nums; color:#53665e }
+.chart small { margin:0 0 0 auto; text-transform:capitalize }
+.chart ~ button { margin-top:16px }
+.identity { border-top:1px solid #dfe6dc; padding-top:16px; margin-top:24px; font-size:14px }
+.logout { margin-top:8px }
+.logout button { background:#edf4ef; color:#185748 }

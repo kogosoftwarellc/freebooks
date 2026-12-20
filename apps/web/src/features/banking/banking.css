@@ -1,0 +1,66 @@
+.bank fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.bank article {
+  margin: 16px 0;
+}
+.bank .inline,
+.bankRow,
+.bank .actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.bank .inline,
+.bankFilters {
+  align-items: end;
+  margin: 16px 0;
+}
+.bankRow {
+  justify-content: space-between;
+  border-top: 1px solid #dfe6dc;
+  padding: 12px 0;
+}
+.bank button {
+  width: auto;
+  font-size: 14px;
+}
+.bank .actions [aria-pressed='true'] {
+  border-bottom: 3px solid #185748;
+}
+.bankFilters {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.bank .money {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+}
+.bank .scroll {
+  max-height: 65vh;
+}
+.bank th {
+  position: sticky;
+  top: 0;
+  background: #f3f8f4;
+}
+.bank input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: #185748;
+}
+.bank td button {
+  text-align: left;
+}
+.bank h2 {
+  margin: 18px 0;
+}
+.bank .actions button {
+  font-size: 14px;
+}

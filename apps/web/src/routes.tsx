@@ -11,7 +11,7 @@ async function load({ request }: { request: Request }) {
   const path = new URL(request.url).pathname
   if (await needsSetup()) return path === '/setup' ? null : redirect('/setup')
   const user = await currentUser()
-  if (user?.organizationId && ['/', '/accounts', '/journal'].includes(path)) {
+  if (user?.organizationId && ['/', '/accounts', '/journal', '/banking'].includes(path)) {
     return { ...user, books: await getBooks(user.organizationId),
       journal: path === '/journal' ? await readJournal(user.organizationId) : undefined }
   }

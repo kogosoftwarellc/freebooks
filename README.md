@@ -36,6 +36,20 @@ Use **Reverse** to cancel a manual posting or **Correct** to reverse it and post
 
 The authenticated endpoint at `/api/organizations/{organizationId}/journal` accepts GET for journal history and POST for manual entries and corrections. Send amounts as integer minor-unit strings. Reuse the same `key` and payload after a lost response to recover the original receipt. The [OpenAPI operations](apps/api/src/journal.ts) describe both payloads.
 
+## Banking
+
+Under **Banking → Accounts**, create a CSV account or connect a bank. Map each account to an active ledger asset before posting. Use **Import CSV** to preview a UTF-8 file with a header, YYYY-MM-DD dates and signed decimal amounts. Use negative amounts for withdrawals and positive amounts for deposits. Select the currency column if present. Files without a currency column use the business currency.
+
+Open **Bank transactions** to filter imports or select a description. Check for an existing line or a transfer before categorizing ordinary expenses and earned income. Paired transfers post on the withdrawal date. Leave unpaid invoice receipts, ambiguous deposits, refunds and unsupported splits in review. Owners and bookkeepers can retire unreconciled matches with a reason. Retirement preserves the journal entry. Changed or removed linked evidence appears under **View discrepancies**.
+
+CSV works offline. For optional Plaid Link, set these server environment variables in the ignored root `.env` and restart the server.
+
+- `PLAID_ENV` accepts `sandbox` or `production`.
+- `PLAID_CLIENT_ID` and `PLAID_SECRET` supply the credentials for that environment.
+- `PLAID_TOKEN_KEY` must be a separate random 32-byte key encoded as 64 hexadecimal characters. Generate it with `openssl rand -hex 32`. Keep it private and back it up separately from the database. Existing connections need the original key and environment.
+
+Link requests US checking and savings accounts and 90 days of available transactions. Use **Refresh** for incremental updates. **Disconnect** affects the entire connection and keeps imported history. An authenticated GET to `/api/organizations/{organizationId}/banking` returns the first page of unreviewed transactions. Use authenticated JSON POST requests to the same endpoint for filters and commands. Its [operation schemas](packages/shared/src/bank-api.ts) define the commands.
+
 ## Proposed technology stack
 
 FreeBooks uses strict TypeScript throughout the planned [monorepo](docs/architecture/repository-layout.md).

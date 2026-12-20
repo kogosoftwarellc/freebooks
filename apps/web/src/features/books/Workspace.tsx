@@ -1,3 +1,4 @@
+import { Banking } from '../banking/Banking.tsx'
 import { JournalPage } from '../journal/JournalPage.tsx'
 import { useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router'
@@ -72,6 +73,7 @@ export function Workspace({ user, books }: { user: User, books: Books }) {
       <nav>
         <NavLink to="/" end>Dashboard</NavLink>
         <NavLink to="/journal">Journal</NavLink>
+        <NavLink to="/banking">Banking</NavLink>
         <NavLink to="/accounts">Chart of accounts</NavLink>
       </nav>
       <div className="profile"><strong>{user.name}</strong>
@@ -83,7 +85,7 @@ export function Workspace({ user, books }: { user: User, books: Books }) {
     <main className="content">
       <div className="company">{books.business.name}<span>{books.business.timezone}</span></div>
       {state?.message && <p role="status">{state.message}</p>}
-      {pathname === '/journal' ? <JournalPage books={books} /> : pathname === '/accounts' ? <Chart books={books} /> : <Dashboard books={books} />}
+      {pathname === '/banking' ? <Banking books={books} key={books.id}/> : pathname === '/journal' ? <JournalPage books={books} /> : pathname === '/accounts' ? <Chart books={books} /> : <Dashboard books={books} />}
     </main>
   </div>
 }

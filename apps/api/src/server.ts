@@ -1,3 +1,4 @@
+import { registerBanking } from './banking.ts'
 import { registerJournal } from './journal.ts'
 import { journalStore } from '../../../packages/db-sqlite/src/journal.ts'
 import { registerAccounts } from './accounts.ts'
@@ -51,6 +52,7 @@ app.use('/api', (req, res, next) => {
   next()
 })
 app.post(['/api/auth/sign-in/email', '/api/auth/sign-out', '/api/auth/change-password'], toNodeHandler(auth))
+app.use('/api/organizations/:organizationId/banking', express.json({ limit: '4mb' }))
 app.use('/api', express.json({ limit: '4kb' }))
 const credentials = z.object({
   email: z.email().max(254).toLowerCase(),
@@ -119,6 +121,7 @@ app.use('/api/organizations', async (req, res, next) => {
 })
 await registerAccounts(app, accounts)
 await registerJournal(app, journalStore(db))
+await registerBanking(app, db)
 app.use('/api', (_req, res) => res.sendStatus(404))
 const errors: express.ErrorRequestHandler = (error, _req, res, _next) => {
   res.sendStatus(error.status === 400 ? 400 : 500)
@@ -130,7 +133,7 @@ if (process.argv.includes('--dev')) {
   const { createServer } = await import('vite')
   const vite = await createServer({
     root,
-    server: { middlewareMode: true, hmr: false, fs: { allow: [root, resolve('packages/shared/src'), resolve('node_modules')] } },
+    server: { middlewareMode: true, hmr: false, fs: { allow: [root, resolve('packages/shared/src'), resolve('packages/banking/src/link.ts'), resolve('node_modules')] } },
   })
   app.use(vite.middlewares)
 } else {

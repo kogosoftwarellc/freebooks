@@ -161,3 +161,7 @@ vite.config.ts.timestamp-*
 *.sqlite-*
 *.sqlite3
 *.sqlite3-*
+
+.freebooks-secret
+/test-results/
+/playwright-report/

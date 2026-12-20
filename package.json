@@ -2,15 +2,34 @@
   "name": "freebooks",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24.10.0" },
+  "engines": {
+    "node": ">=24.16.0"
+  },
   "scripts": {
     "db:migrate": "node packages/db-sqlite/src/cli.ts",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "dev": "node --env-file-if-exists=.env apps/api/src/server.ts --dev",
+    "build": "vite build apps/web",
+    "start": "node --env-file-if-exists=.env apps/api/src/server.ts",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/express": "^5.0.6",
     "@types/node": "^24.10.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "typescript": "~5.9.3",
+    "vite": "^7.3.8",
     "vitest": "^4.0.0"
+  },
+  "dependencies": {
+    "better-auth": "^1.7.31",
+    "express": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.8",
+    "zod": "^4.6.7"
   }
 }

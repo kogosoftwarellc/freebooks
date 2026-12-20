@@ -1,0 +1,65 @@
+import { test, expect } from '@playwright/test'
+import { randomBytes } from 'node:crypto'
+
+test('FR-SYS-001 and FR-AUTH-001 first owner, sessions and recovery', async ({ page, baseURL }) => {
+  const email = 'owner@example.org'
+  const password = randomBytes(16).toString('hex')
+  const changed = randomBytes(16).toString('hex')
+  const recovered = randomBytes(16).toString('hex')
+  const headers = { Origin: baseURL! }
+  const click = (name: string) => page.getByRole('button', {name}).click()
+  const credentials = async (secret: string) => {
+    await page.getByLabel('Email address').fill(email)
+    await page.getByLabel('Password', {exact: true}).fill(secret)
+  }
+  const login = async (secret: string) => {
+    await credentials(secret)
+    await click('Sign in')
+  }
+  await page.goto('/')
+  await page.getByLabel('Full name').fill('Test owner')
+  await credentials(password)
+  await click('Create account')
+  const code = await page.locator('code').innerText()
+  const data = {name:'Another', email:'other@example.org', password}
+  expect((await page.request.post('/api/setup', {headers, data})).status()).toBe(409)
+  expect((await page.request.post('/api/auth/sign-up/email', {headers, data})).status()).toBe(404)
+  await page.getByText('Continue to sign in').click()
+  await login(changed)
+  await expect(page.getByRole('alert')).toHaveText('Incorrect email address or password.')
+  await login(password)
+  await expect(page.getByText('Test owner')).toBeVisible()
+  await page.reload()
+  await expect(page.getByText('Test owner')).toBeVisible()
+  const original = await page.context().cookies()
+  await click('Sign out')
+  await expect(page).toHaveURL(/login$/)
+  await page.context().addCookies(original)
+  expect((await page.request.get('/api/me')).status()).toBe(401)
+  await login(password)
+  await page.getByText('Change password').click()
+  await page.getByLabel('Current password').fill(password)
+  await page.getByLabel('New password').fill(changed)
+  await click('Save password')
+  // Better Auth limits sign-in to three attempts per ten seconds.
+  await page.waitForTimeout(10500)
+  await expect(page.getByRole('status')).toBeVisible()
+  await click('Sign out')
+  await login(password)
+  await expect(page.getByRole('alert')).toHaveText('Incorrect email address or password.')
+  await login(changed)
+  await expect(page.getByText('Test owner')).toBeVisible()
+  const active = await page.context().cookies()
+  await page.context().clearCookies()
+  await page.goto('/recover')
+  await page.getByLabel('Email address').fill(email)
+  await page.getByLabel('Recovery code').fill(code)
+  await page.getByLabel('New password').fill(recovered)
+  await click('Reset password')
+  await expect(page).toHaveURL(/login$/)
+  await page.context().addCookies(active)
+  expect((await page.request.get('/api/me')).status()).toBe(401)
+  expect((await page.request.post('/api/recover', { headers, data: { email, code, password } })).status()).toBe(400)
+  await login(recovered)
+  await expect(page.getByText('Test owner')).toBeVisible()
+})

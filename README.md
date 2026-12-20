@@ -2,6 +2,22 @@
 
 Open-source bookkeeping application. The initial scope is a small-business, double-entry accounting MVP.
 
+## Run locally
+
+Use Node 24.16 or newer on the Node 24 line. Run these commands from the repository root.
+
+```sh
+nvm use
+npm ci
+npm run dev
+```
+
+Open [FreeBooks](http://127.0.0.1:3000). On an empty instance, create the administrator account, save the single-use recovery code somewhere private, then sign in. The first successful registration closes setup. Existing users can sign in, change their password or sign out. Recovery consumes the code and invalidates existing sessions. Invitations, replacement recovery codes and organization setup are pending.
+
+The Express server binds to loopback and serves the React app and API together. Use the exact address printed at startup. It automatically migrates `freebooks.sqlite` in the project root. Back up existing books before starting. Set `FREEBOOKS_DB` to use another file and `PORT` to change the port. The optional `.env` file may set these variables and `BETTER_AUTH_SECRET`. Otherwise the server generates a local signing secret in `.freebooks-secret`. Keep that file private and outside the web root.
+
+Run `npm run build` followed by `npm start` to serve compiled assets. Run `npm test` and `npm run typecheck` for unit tests and type checks. After building, run `npx playwright install chromium` then `npm run test:e2e`, or use `CHROME_CHANNEL=chrome npm run test:e2e` with an existing Chrome installation. Browser tests use an isolated in-memory database.
+
 ## Proposed technology stack
 
 FreeBooks uses strict TypeScript throughout the planned [monorepo](docs/architecture/repository-layout.md).
@@ -42,7 +58,7 @@ Apply security, audit and data integrity requirements throughout. A requirement 
 
 ## SQLite migrations
 
-Use Node 24.10 or later on the Node 24 line. The migration runner uses Node's built-in SQLite driver. From the repository root, run the following commands with a database path in an existing directory.
+Use Node 24.16 or later on the Node 24 line. The migration runner uses Node's built-in SQLite driver. From the repository root, run the following commands with a database path in an existing directory.
 
 ```sh
 nvm use
@@ -52,7 +68,7 @@ npm run typecheck
 npm test
 ```
 
-The command creates a missing file. Check the path and back up existing books before upgrading. Version 1 creates migration history. [Version 2](packages/db-sqlite/migrations/0002_initial_schema.sql) adds the initial FreeBooks tables and Better Auth 1.7.31 email/password schema. It creates no users or sample books. The application will need to call `openMigratedDatabase` in `packages/db-sqlite/src/migrate.ts` before serving requests. It returns a writable connection only after a successful upgrade.
+The command creates a missing file. Check the path and back up existing books before upgrading. Version 1 creates migration history. [Version 2](packages/db-sqlite/migrations/0002_initial_schema.sql) adds the initial FreeBooks tables and Better Auth 1.7.31 email/password schema. It creates no users or sample books. The application calls `openMigratedDatabase` in `packages/db-sqlite/src/migrate.ts` before serving requests. It returns a writable connection only after a successful upgrade.
 
 For FR-DATA-003, add consecutive, reviewed SQL files under `packages/db-sqlite/migrations/`, such as `0003_feature_name.sql`. Include the directory with the plugin. Keep applied files unchanged and add a new migration for each correction. Check the generated Better Auth schema when choosing the runtime version and include any changes in this sequence. The runner discovers files automatically. SQL generation remains a separate step.
 

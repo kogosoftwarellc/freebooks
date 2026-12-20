@@ -24,17 +24,16 @@ export const booksResponse = z.object({
   activity: z.array(z.object({ action: z.string(), label: z.string(), date: z.string() })),
 })
 
-function content(schema: z.ZodType) {
+export function content(schema: z.ZodType) {
   return { 'application/json': { schema: z.toJSONSchema(schema, { target: 'openapi-3.0' }) as OpenAPIV3.SchemaObject } }
 }
 
-export async function registerAccounts(app: Express, store: ReturnType<typeof accountStore>, authenticate: RequestHandler) {
+export async function registerAccounts(app: Express, store: ReturnType<typeof accountStore>) {
   const errors = {
     400: { description: 'Invalid request' }, 401: { description: 'Sign in required' },
     403: { description: 'Access denied' }, 404: { description: 'No such account' },
     409: { description: 'Account conflict' },
   }
-  app.use('/api/organizations', authenticate)
   const handle: RequestHandler = (req, res) => {
     const org = String(req.params.organizationId)
     const user = res.locals.userId

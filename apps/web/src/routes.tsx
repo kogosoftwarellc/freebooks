@@ -1,3 +1,4 @@
+import { readJournal } from './api/journal.ts'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, redirect, RouterProvider } from 'react-router'
 import { currentUser, needsSetup } from './api/session.ts'
@@ -10,8 +11,9 @@ async function load({ request }: { request: Request }) {
   const path = new URL(request.url).pathname
   if (await needsSetup()) return path === '/setup' ? null : redirect('/setup')
   const user = await currentUser()
-  if (user?.organizationId && ['/', '/accounts'].includes(path)) {
-    return { ...user, books: await getBooks(user.organizationId) }
+  if (user?.organizationId && ['/', '/accounts', '/journal'].includes(path)) {
+    return { ...user, books: await getBooks(user.organizationId),
+      journal: path === '/journal' ? await readJournal(user.organizationId) : undefined }
   }
   if (user) return ['/', '/password'].includes(path) ? user : redirect('/')
   return ['/login', '/recover'].includes(path) ? null : redirect('/login')

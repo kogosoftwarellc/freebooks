@@ -28,6 +28,14 @@ After setup, the dashboard shows the organization’s settings, active account c
 
 Owners and bookkeepers can manage accounts. Viewers have read-only access. Starter accounts and accounts with posted lines retain their type and can be renamed, recoded or deactivated. Only unreferenced accounts can be deleted. Changes are recorded in the organization’s audit history.
 
+## Manual journal
+
+After setup, open **Journal → New entry**. Enter an effective date, description and at least two lines. Select active accounts and specify a positive debit or credit on each line in the business currency. The difference must be zero before posting.
+
+Use **Reverse** to cancel a manual posting or **Correct** to reverse it and post a replacement together. Supply a reason and one open date on or after the original. Follow the links in journal history to trace both sides of a correction. Inactive accounts and matched or reconciled entries require a future correction policy. Opening balances and period-lock administration are separate workflows.
+
+The authenticated endpoint at `/api/organizations/{organizationId}/journal` accepts GET for journal history and POST for manual entries and corrections. Send amounts as integer minor-unit strings. Reuse the same `key` and payload after a lost response to recover the original receipt. The [OpenAPI operations](apps/api/src/journal.ts) describe both payloads.
+
 ## Proposed technology stack
 
 FreeBooks uses strict TypeScript throughout the planned [monorepo](docs/architecture/repository-layout.md).

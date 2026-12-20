@@ -9,6 +9,10 @@ module: led
 ## Rules
 Record the reason, actor and effective date. Reverse each original line with equal opposite amounts and link both entries. Post any replacement in the same transaction. Enforce locks and idempotency. Use the originating workflow for linked payments and invoices.
 
+For manual corrections, default to the original effective date. The reversal and optional replacement must share an open date on or after the original. If the default date is locked, ask the user to select a later date. Reject a second reversal of the same entry. A replacement may itself be corrected.
+
+Leave corrections that involve inactive accounts, active bank matches or reconciled lines unavailable pending a policy decision.
+
 ## Acceptance criteria
 ```gherkin
 Scenario: Correct amount

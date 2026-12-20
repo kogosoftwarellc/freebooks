@@ -15,7 +15,7 @@
 
 Default to cash accounting. An owner can select accrual during setup. Use one currency per organization and a configurable fiscal start month. Treat basis and currency conversion after financial activity as outside MVP scope. Never reinterpret historical entries under different settings.
 
-Use the effective date in the organization timezone. Enforce the inclusive posting lock in every workflow. Distinguish effective date from the timestamp of the action. Corrections preserve the original and link a reversal and any replacement. Never silently recalculate prior periods.
+Use the effective date in the organization timezone. Enforce the inclusive posting lock in every workflow. Distinguish effective date from the timestamp of the action. Corrections preserve the original and link a reversal and any replacement. Never silently recalculate prior periods. For manual corrections, default to the original date and post the reversal and optional replacement together on one open date on or after it.
 
 ## Invoice rounding
 
@@ -44,4 +44,4 @@ Link a posted opening balance to the first statement through the relevant bank a
 
 ## Scope and unresolved cases
 
-Use balanced opening entries, linked transfers and explicit matches. Defer sales tax, foreign exchange, overpayment credits and basis conversion. Keep ambiguous deposits, refunds, unsupported splits and loan transactions in review until their treatment is defined. Open decisions include migration of pre-existing unpaid invoices, and corrections involving reconciled items or inactive accounts. Preserve history and avoid automatic postings for unresolved cases.
+Use balanced opening entries, linked transfers and explicit matches. Defer sales tax, foreign exchange, overpayment credits and basis conversion. Keep ambiguous deposits, refunds, unsupported splits and loan transactions in review until their treatment is defined. Open decisions include migration of pre-existing unpaid invoices, and corrections involving matched or reconciled items or inactive accounts. Preserve history and avoid automatic postings for unresolved cases.

@@ -1,3 +1,5 @@
+import { registerJournal } from './journal.ts'
+import { journalStore } from '../../../packages/db-sqlite/src/journal.ts'
 import { registerAccounts } from './accounts.ts'
 import { accountStore } from '../../../packages/db-sqlite/src/accounts.ts'
 import { createHash, randomBytes } from 'node:crypto'
@@ -109,12 +111,14 @@ app.get('/api/me', async (req, res) => {
   const { name, email } = session.user
   res.json({ name, email, organizationId: accounts.initialOrganization(session.user.id), setup: businessSetup.read(session.user.id) })
 })
-await registerAccounts(app, accounts, async (req, res, next) => {
+app.use('/api/organizations', async (req, res, next) => {
   const session = await auth.api.getSession({ headers: fromNodeHeaders(req.headers) })
   if (!session) return res.sendStatus(401)
   res.locals.userId = session.user.id
   next()
 })
+await registerAccounts(app, accounts)
+await registerJournal(app, journalStore(db))
 app.use('/api', (_req, res) => res.sendStatus(404))
 const errors: express.ErrorRequestHandler = (error, _req, res, _next) => {
   res.sendStatus(error.status === 400 ? 400 : 500)

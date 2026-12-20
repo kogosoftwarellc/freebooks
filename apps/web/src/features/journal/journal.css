@@ -1,0 +1,16 @@
+.journal article { margin:16px 0; scroll-margin:24px }
+.journal article:target { outline:2px solid #257564 }
+.entryhead,.totals { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap }
+.journal .entryhead h2 { margin:0 }
+.entryhead span { text-transform:capitalize; color:#53665e; font-size:14px }
+.columns { display:grid; grid-template-columns:2fr 1fr 1fr; gap:8px; padding:12px 0; border-bottom:1px solid #ebefea; font-size:14px; text-align:right; font-variant-numeric:tabular-nums }
+.columns :first-child { text-align:left }
+.line { display:grid; grid-template-columns:minmax(0,2fr) minmax(100px,1fr) minmax(0,1fr) auto; gap:12px; align-items:start }
+.line select,.line input { height:48px }
+.line button { margin-top:28px; background:#edf4ef; color:#185748 }
+.totals { background:#edf4ef; border-radius:8px; padding:14px; font-size:14px; font-variant-numeric:tabular-nums }
+@media(max-width:950px) {
+  .line { grid-template-columns:1fr 1fr auto }
+  .line label:first-child { grid-column:1 / -1 }
+  .line label { min-width:0 }
+}

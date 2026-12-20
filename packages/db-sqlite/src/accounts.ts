@@ -103,5 +103,5 @@ export function accountStore(db: DatabaseSync) {
       JOIN organizations o ON o.id=m.organization_id
       WHERE m.user_id=? AND m.revoked_at IS NULL AND o.setup_stage='ready'`).get(user)?.id ?? null
   }
-  return { read, write, initialOrganization }
+  return { read, write, initialOrganization, access }
 }

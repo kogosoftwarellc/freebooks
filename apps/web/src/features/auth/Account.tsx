@@ -3,6 +3,9 @@ import { useState, useEffect, type FormEvent, type ReactNode } from 'react'
 import { Link, useLoaderData, useLocation, useNavigate, useRevalidator } from 'react-router'
 import { post, type User } from '../../api/session.ts'
 
+import { Workspace } from '../books/Workspace.tsx'
+import type { Books } from '../../../../../packages/shared/src/accounts.ts'
+
 export function Frame({ children }: { children: ReactNode }) {
   return <main>
     <header><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
@@ -15,7 +18,7 @@ export function Frame({ children }: { children: ReactNode }) {
 }
 
 export function Account() {
-  const user = useLoaderData<User | null>()
+  const user = useLoaderData<(User & { books?: Books }) | null>()
   const { pathname } = useLocation()
   const { revalidate } = useRevalidator()
   useEffect(() => {
@@ -24,6 +27,7 @@ export function Account() {
     window.addEventListener('focus', refresh)
     return () => window.removeEventListener('focus', refresh)
   }, [user, revalidate])
+  if (user?.books) return <Workspace user={user} books={user.books} />
   return <Frame><Form key={pathname} path={pathname} user={user} /></Frame>
 }
 

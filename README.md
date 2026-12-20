@@ -22,6 +22,12 @@ The Express server binds to loopback and serves the React app and API together. 
 
 Run `npm run build` followed by `npm start` to serve compiled assets. Run `npm test` and `npm run typecheck` for unit tests and type checks. After building, run `npx playwright install chromium` then `npm run test:e2e`, or use `CHROME_CHANNEL=chrome npm run test:e2e` with an existing Chrome installation. Browser tests use an isolated in-memory database.
 
+## Dashboard and chart of accounts
+
+After setup, the dashboard shows the organization’s settings, active account count, distribution of all accounts by type and recent changes. Select a type to open a filtered chart. Search by name or code and filter by active status.
+
+Owners and bookkeepers can manage accounts. Viewers have read-only access. Starter accounts and accounts with posted lines retain their type and can be renamed, recoded or deactivated. Only unreferenced accounts can be deleted. Changes are recorded in the organization’s audit history.
+
 ## Proposed technology stack
 
 FreeBooks uses strict TypeScript throughout the planned [monorepo](docs/architecture/repository-layout.md).

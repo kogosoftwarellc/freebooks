@@ -1,5 +1,5 @@
 import type { SetupState, SetupCommand } from '../../../../packages/shared/src/setup.ts'
-export type User = { name: string, email: string, setup: SetupState | null }
+export type User = { name: string, email: string, organizationId: string | null, setup: SetupState | null }
 
 export async function currentUser(): Promise<User | null> {
   const response = await fetch('/api/me')

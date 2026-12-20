@@ -1,0 +1,88 @@
+.workspace { display:grid; grid-template-columns:235px minmax(0,1fr); min-height:100svh }
+.workspace aside { display:flex; flex-direction:column; background:#133e35; color:white; padding:34px 20px; gap:40px; overflow-wrap:anywhere }
+.workspace header { padding-left:10px }
+.workspace nav, .profile { display:grid; gap:6px }
+.workspace nav a, .profile a, .profile button { color:#e1eee9; font-size:15px; padding:11px 14px; border-radius:8px; text-decoration:none; text-align:left; font-weight:500; background:none }
+.workspace nav .active { color:#183f36; background:#d8efc5; font-weight:650 }
+.profile { margin-top:auto; border-top:1px solid #ffffff36; padding-top:20px }
+.profile strong { margin:0 14px 8px }
+.profile a, .profile button { padding-block:5px; margin:0; font-size:14px }
+.profile [role=alert] { color:white }
+.workspace nav a:hover, .profile a:hover, .profile button:hover { text-decoration:underline }
+.content { display:block; padding:34px clamp(16px,4vw,72px); width:100%; max-width:1550px; margin:auto; min-width:0; overflow-wrap:anywhere }
+.company,.heading,.event,.distribution a,.actions { display:flex; align-items:center; justify-content:space-between; gap:12px }
+.company { border-bottom:1px solid #d6e1d8; padding-bottom:24px; font-weight:650 }
+.company span,.summary span,.event time { font-size:14px; color:#53665e; font-weight:450 }
+.heading { margin:36px 0 26px; flex-wrap:wrap }
+.heading h1 { font-size:clamp(26px,3vw,36px) }
+.heading button,.heading .button { width:auto; font-size:14px; padding:12px 18px; margin:0 }
+.summary,.overview,.distribution,.filters { display:grid; gap:18px }
+.summary { grid-template-columns:repeat(4,minmax(0,1fr)); margin-bottom:22px }
+.summary div, .workspace article { background:white; border-radius:16px; padding:clamp(16px,2vw,32px); border:1px solid #dfe6dc }
+.summary strong { display:block; font-size:clamp(21px,2vw,32px); text-transform:capitalize; margin-top:8px; letter-spacing:-.6px }
+.overview { grid-template-columns:1.2fr 1fr }
+.workspace h2 { font-size:19px; margin:0 0 16px }
+.distribution { grid-template-columns:1fr 1fr; align-items:center; padding:16px 0; gap:24px }
+.ring { border-radius:50%; aspect-ratio:1; display:grid; place-items:center; width:100%; max-width:210px; margin:auto }
+.ring div { background:white; width:72%; aspect-ratio:1; border-radius:50%; display:grid; place-content:center; text-align:center; font-size:13px }
+.ring strong { font-size:30px; line-height:1.2 }
+.distribution a { padding:9px 0; text-transform:capitalize; font-size:14px; text-decoration:none }
+.distribution a:hover { text-decoration:underline }
+.distribution i { width:11px; height:11px; border-radius:4px }
+.distribution b { margin-left:auto }
+.event { border-top:1px solid #ebefea; padding:14px 0; font-size:14px }
+.event time { white-space:nowrap }
+.filters { grid-template-columns:2fr 1fr 1fr; margin-bottom:16px }
+.filters > * { min-width:0; font-size:14px }
+.scroll { overflow:auto }
+.workspace table { width:100%; border-collapse:collapse; font-size:14px; text-align:left }
+.workspace th,.workspace td { padding:14px 9px; border-bottom:1px solid #ebefea }
+.workspace th { color:#53665e; font-weight:550; white-space:nowrap }
+.workspace td { min-width:70px }
+.workspace td:nth-child(2) { min-width:160px }
+.kind,.workspace option { text-transform:capitalize }
+.enabled,.disabled { padding:4px 9px; border-radius:20px; font-size:12px }
+.enabled { background:#e0f5e9; color:#17533f }
+.disabled,.workspace .secondary { background:#edf0ee; color:#444e49 }
+.actions { justify-content:start }
+.actions button { background:none; color:#185748; padding:6px 0; width:auto; font-size:13px; margin:0 }
+.actions button:hover { text-decoration:underline }
+.actions .danger { color:#922927 }
+.workspace dialog { border:none; width:min(440px,94vw); padding:26px; border-radius:16px; color:inherit; overflow-wrap:anywhere }
+.workspace dialog::backdrop { background:#09292088 }
+.workspace dialog form,.workspace dialog h2 { margin:0 }
+.workspace .remove { background:#922927 }
+@media(max-width:1100px) {
+  .overview { grid-template-columns:1fr }
+  .summary { grid-template-columns:1fr 1fr }
+}
+@media(max-width:800px) {
+  .workspace { display:block }
+  .workspace aside { padding:14px; gap:12px }
+  .workspace nav,.profile { display:flex; flex-wrap:wrap; align-items:center }
+  .workspace nav a { font-size:14px; padding:8px 10px }
+  .profile { padding-top:10px }
+  .profile strong { margin:0 auto 0 10px; font-size:13px }
+  .profile a,.profile button { width:auto; padding:4px; font-size:13px }
+  .content { min-height:0; padding-top:18px }
+  .company { flex-wrap:wrap; padding-bottom:12px }
+  .heading { margin:20px 0 }
+  .summary,.filters { gap:10px }
+  .filters { grid-template-columns:1fr 1fr }
+  .filters input { grid-column:span 2 }
+  .distribution { gap:14px }
+  .distribution a { gap:6px }
+}
+@media(max-width:650px) {
+  .workspace table,.workspace tbody { display:block }
+  .workspace thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .workspace tr { display:grid; grid-template-columns:1fr auto; border-top:1px solid #dfe6dc; padding:12px 0; gap:6px 12px }
+  .workspace td,.workspace td:nth-child(2) { padding:0; border:0; min-width:0 }
+  .workspace td:nth-child(2) { grid-column:1 / -1; grid-row:1 }
+  .workspace td:first-child { font-variant-numeric:tabular-nums; color:#53665e }
+  .workspace td:first-child::before { content:'Code ' }
+  .workspace td:nth-child(4) { grid-column:2; grid-row:2 }
+  .workspace td:nth-child(5) { grid-column:1 / -1 }
+  .actions { flex-wrap:wrap; gap:0 20px }
+  .actions button { min-height:40px; font-size:14px }
+}

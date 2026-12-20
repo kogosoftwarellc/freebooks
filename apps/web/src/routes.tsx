@@ -2,12 +2,17 @@ import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, redirect, RouterProvider } from 'react-router'
 import { currentUser, needsSetup } from './api/session.ts'
 import { Account, Frame } from './features/auth/Account.tsx'
+import { getBooks } from './api/books.ts'
 import './style.css'
+import './features/books/books.css'
 
 async function load({ request }: { request: Request }) {
   const path = new URL(request.url).pathname
   if (await needsSetup()) return path === '/setup' ? null : redirect('/setup')
   const user = await currentUser()
+  if (user?.organizationId && ['/', '/accounts'].includes(path)) {
+    return { ...user, books: await getBooks(user.organizationId) }
+  }
   if (user) return ['/', '/password'].includes(path) ? user : redirect('/')
   return ['/login', '/recover'].includes(path) ? null : redirect('/login')
 }

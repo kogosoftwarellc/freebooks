@@ -1,3 +1,5 @@
+import { registerAccounts } from './accounts.ts'
+import { accountStore } from '../../../packages/db-sqlite/src/accounts.ts'
 import { createHash, randomBytes } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -73,6 +75,7 @@ app.post('/api/recover', async (req, res) => {
   res.sendStatus(identity.recover(email, digest(code), await hashPassword(password)) ? 204 : 400)
 })
 const businessSetup = setupStore(db)
+const accounts = accountStore(db)
 const currencies = Intl.supportedValuesOf('currency')
 const setupCommand = z.discriminatedUnion('step', [
   z.object({
@@ -104,7 +107,13 @@ app.get('/api/me', async (req, res) => {
   const session = await auth.api.getSession({ headers: fromNodeHeaders(req.headers) })
   if (!session) return res.sendStatus(401)
   const { name, email } = session.user
-  res.json({ name, email, setup: businessSetup.read(session.user.id) })
+  res.json({ name, email, organizationId: accounts.initialOrganization(session.user.id), setup: businessSetup.read(session.user.id) })
+})
+await registerAccounts(app, accounts, async (req, res, next) => {
+  const session = await auth.api.getSession({ headers: fromNodeHeaders(req.headers) })
+  if (!session) return res.sendStatus(401)
+  res.locals.userId = session.user.id
+  next()
 })
 app.use('/api', (_req, res) => res.sendStatus(404))
 const errors: express.ErrorRequestHandler = (error, _req, res, _next) => {

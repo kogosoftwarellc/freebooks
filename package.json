@@ -27,6 +27,7 @@
   "dependencies": {
     "better-auth": "^1.7.31",
     "express": "^5.3.0",
+    "express-openapi": "^13.1.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^7.18.8",

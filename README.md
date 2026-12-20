@@ -1,4 +1,4 @@
-# FreeBooks
+# ![](docs/assets/freebooks.svg) FreeBooks
 
 Open-source bookkeeping application. The initial scope is a small-business, double-entry accounting MVP.
 

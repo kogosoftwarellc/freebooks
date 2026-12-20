@@ -20,6 +20,10 @@ See [ADR-002](docs/decisions/ADR-002-technology-stack.md) for the rationale and 
 - `docs/decisions/` records architectural decisions.
 - `AGENTS.md` tells coding agents how to work.
 
+## Database design
+
+Start with the [logical schema](docs/architecture/data-model.md) and [entity diagrams](docs/architecture/entity-relationships.md). The [database conventions](docs/architecture/database-conventions.md) specify scope and precision. The [adapter contract](docs/architecture/database-adapters.md) describes transaction boundaries and migration order.
+
 ## MVP sequence
 
 Start with [the MVP checklist and requirement index](docs/requirements/MVP.md). Cash is the default basis. Owners can select accrual during setup. Both use double-entry accounting. See [accounting invariants](docs/architecture/accounting-invariants.md).
@@ -35,3 +39,21 @@ Start with [the MVP checklist and requirement index](docs/requirements/MVP.md). 
 9. Verify exports, backup, restoration and end-to-end workflows.
 
 Apply security, audit and data integrity requirements throughout. A requirement is done only when its automated acceptance tests pass. This MVP does not cover full tax or accounting compliance.
+
+## SQLite migrations
+
+Use Node 24.10 or later on the Node 24 line. The migration runner uses Node's built-in SQLite driver. From the repository root, run the following commands with a database path in an existing directory.
+
+```sh
+nvm use
+npm ci
+npm run db:migrate -- ./freebooks.sqlite
+npm run typecheck
+npm test
+```
+
+The command creates a missing file. Check the path and back up existing books before upgrading. Version 1 creates only the migration history. The application will need to call `openMigratedDatabase` in `packages/db-sqlite/src/migrate.ts` before serving requests. It returns a writable connection only after a successful upgrade.
+
+For FR-DATA-003, add consecutive, reviewed SQL files under `packages/db-sqlite/migrations/`, such as `0002_feature_name.sql`. Include the directory with the plugin. Keep applied files unchanged and add a new migration for each correction. Include Better Auth schema changes in this sequence when auth is implemented. The runner discovers files automatically. SQL generation remains a separate step.
+
+The runner takes a write lock, verifies versions, filenames and checksums, and commits pending scripts and history as one transaction. Scripts must leave transaction control, database attachment and PRAGMAs to the runner. On failure, resolve the mismatch or failed pending script before retrying. Never delete history to bypass a failed check.

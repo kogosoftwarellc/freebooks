@@ -38,6 +38,10 @@ For cash receipts, allocate the payment in minor units in proportion to remainin
 
 For example, a 1.00 payment on unpaid lines of 2.00 and 1.00 credits 0.67 and 0.33. A final 2.00 credits 1.33 and 0.67.
 
+## First bank reconciliation
+
+Link a posted opening balance to the first statement through the relevant bank account line. Count it once as the starting balance. Exclude it from cleared and outstanding activity on this and later statements. Subsequent statements carry forward the prior reconciled close.
+
 ## Scope and unresolved cases
 
 Use balanced opening entries, linked transfers and explicit matches. Defer sales tax, foreign exchange, overpayment credits and basis conversion. Keep ambiguous deposits, refunds, unsupported splits and loan transactions in review until their treatment is defined. Open decisions include migration of pre-existing unpaid invoices, and corrections involving reconciled items or inactive accounts. Preserve history and avoid automatic postings for unresolved cases.

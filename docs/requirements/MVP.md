@@ -13,7 +13,7 @@ Run this workflow twice in separate organizations, once with the default cash ba
 - [ ] Create a customer and service. Issue and download a 500.00 invoice on January 15 due January 31.
 - [ ] Receive 200.00 in Checking on February 10. Verify 300.00 remains overdue at February month-end. Receive the final 300.00 on March 10.
 - [ ] Match both imported deposits and both transfer sides to the existing entries. Retry import and matching. Verify no additional postings.
-- [ ] Reconcile Checking from 1,000.00 to 1,380.00 through March 31. Leave Savings at 200.00. Verify cleared lines, dates, zero difference and the audit trail.
+- [ ] Link the Checking opening line as the starting balance and exclude it from cleared activity. Reconcile Checking from 1,000.00 to 1,380.00 through March 31. Leave Savings at 200.00. Verify cleared lines, dates, zero difference and the audit trail.
 - [ ] Verify the following statement amounts and drill down to source entries. Check that total debits equal credits and assets equal liabilities plus equity.
 - [ ] Export financial data, back up, restore into a clean database and repeat the report checks. Verify a user restricted to one organization cannot read the other.
 - [ ] Separately verify Plaid sync, retry and provider correction with a simulated provider. Repeat the manual workflow with no provider configured.

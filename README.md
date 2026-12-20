@@ -52,8 +52,8 @@ npm run typecheck
 npm test
 ```
 
-The command creates a missing file. Check the path and back up existing books before upgrading. Version 1 creates only the migration history. The application will need to call `openMigratedDatabase` in `packages/db-sqlite/src/migrate.ts` before serving requests. It returns a writable connection only after a successful upgrade.
+The command creates a missing file. Check the path and back up existing books before upgrading. Version 1 creates migration history. [Version 2](packages/db-sqlite/migrations/0002_initial_schema.sql) adds the initial FreeBooks tables and Better Auth 1.7.31 email/password schema. It creates no users or sample books. The application will need to call `openMigratedDatabase` in `packages/db-sqlite/src/migrate.ts` before serving requests. It returns a writable connection only after a successful upgrade.
 
-For FR-DATA-003, add consecutive, reviewed SQL files under `packages/db-sqlite/migrations/`, such as `0002_feature_name.sql`. Include the directory with the plugin. Keep applied files unchanged and add a new migration for each correction. Include Better Auth schema changes in this sequence when auth is implemented. The runner discovers files automatically. SQL generation remains a separate step.
+For FR-DATA-003, add consecutive, reviewed SQL files under `packages/db-sqlite/migrations/`, such as `0003_feature_name.sql`. Include the directory with the plugin. Keep applied files unchanged and add a new migration for each correction. Check the generated Better Auth schema when choosing the runtime version and include any changes in this sequence. The runner discovers files automatically. SQL generation remains a separate step.
 
 The runner takes a write lock, verifies versions, filenames and checksums, and commits pending scripts and history as one transaction. Scripts must leave transaction control, database attachment and PRAGMAs to the runner. On failure, resolve the mismatch or failed pending script before retrying. Never delete history to bypass a failed check.

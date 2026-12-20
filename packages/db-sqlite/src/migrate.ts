@@ -31,6 +31,8 @@ export function openMigratedDatabase(path: string, folder = directory) {
   const migrations = loadMigrations(folder)
   const db = new DatabaseSync(path, { enableForeignKeyConstraints: true, timeout: 5000 })
   try {
+    // REPLACE must also fire deletion guards on immutable records.
+    db.exec('PRAGMA recursive_triggers = ON')
     db.exec('BEGIN IMMEDIATE')
     if (db.prepare('PRAGMA foreign_keys').get()?.foreign_keys !== 1) {
       throw new Error('Foreign keys must be enabled')

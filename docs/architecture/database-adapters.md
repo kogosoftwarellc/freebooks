@@ -37,6 +37,14 @@ Follow [ADR-003](../decisions/ADR-003-database-architecture.md). The API registe
 | Match | Recheck mapping, evidence revision and both active uniqueness claims. Commit the link with any new journal. An existing receipt only needs a link. |
 | Reconcile | Serialize per ledger account. Verify prior close or opening anchor, eligible lines, clearance uniqueness and zero difference. Freeze the statement with its item snapshots. |
 
+## SQLite version 2 write order
+
+The [initial schema](../../packages/db-sqlite/migrations/0002_initial_schema.sql) creates the tables together. Implement repository behavior incrementally. Use the runner’s connection settings, including foreign keys and recursive triggers.
+
+- Begin a transaction and allocate the journal ID. Insert all lines first. Their entry reference is deferred until commit. Insert the entry last to check the lock, active accounts, line count and balance. Roll back the whole transaction on any error. SQLite rejects later line inserts and edits. The integer sum guard fails closed on intermediate 64-bit overflow.
+- Write draft invoice lines before inserting the issue snapshot. Create the accrual journal first when applicable. Issue freezes the draft. Payment allocation, overpayment validation and permission checks remain service responsibilities.
+- Link a first statement’s opening line and save its item snapshot before finalizing. Insert clearance claims after finalization in the same transaction.
+
 ## SQLite implementation sequence
 
 1. Introduce migration tracking, connection checks, exact integer binding and auth schema. Enable and verify foreign key enforcement on every connection. Test a clean database and upgrades.

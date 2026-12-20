@@ -20,6 +20,7 @@ Display name (required), optional billing address, contact name, email, phone, n
 ## Acceptance criteria
 ```gherkin
 Scenario: Create customer
+  Given an authorized user has selected organization A
   When an authorized user saves a customer named "Acme LLC"
   Then that customer appears in their organization's customer list
 

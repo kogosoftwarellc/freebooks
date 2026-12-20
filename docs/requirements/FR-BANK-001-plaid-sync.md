@@ -10,6 +10,7 @@ module: banking
 An authorized user can connect a bank through Plaid Link and import recent transactions for review.
 
 ## Rules
+- Plaid is optional. Support user-initiated sync without an inbound webhook. Manual bookkeeping works without a connection.
 - Server creates Plaid Link tokens; never expose Plaid secrets or access tokens to the browser.
 - Store access tokens encrypted and restrict access to the banking integration service.
 - Use Plaid's incremental transaction sync with durable cursor handling, including added, modified, and removed items.
@@ -21,8 +22,8 @@ An authorized user can connect a bank through Plaid Link and import recent trans
 ## Acceptance criteria
 ```gherkin
 Scenario: Initial import
-  Given a user has successfully connected a bank account
-  When the initial sync completes
+  Given a user has connected a bank account without a webhook
+  When the user requests the initial sync and it completes
   Then imported transactions appear in a review queue
   And none is posted to the ledger automatically
 

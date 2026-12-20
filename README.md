@@ -21,11 +21,17 @@ See [ADR-002](docs/decisions/ADR-002-technology-stack.md) for the rationale and 
 - `AGENTS.md` tells coding agents how to work.
 
 ## MVP sequence
-1. Chart of accounts and accounting engine
-2. Manual journal entries and tests
-3. Plaid import and deduplication
-4. Transaction classification and reconciliation
-5. Customers, services, invoices, payments
-6. Basic financial reports
 
-A requirement is done only when its acceptance tests pass. Avoid treating these samples as a complete tax or accounting compliance specification.
+Start with [the MVP checklist and requirement index](docs/requirements/MVP.md). Cash is the default basis. Owners can select accrual during setup. Both use double-entry accounting. See [accounting invariants](docs/architecture/accounting-invariants.md).
+
+1. Establish database plugin contracts, SQLite, migrations and test fixtures.
+2. Set up local authentication, organizations, permissions and business settings.
+3. Build the chart of accounts, ledger engine and opening balances.
+4. Support manual transactions, transfers, registers, corrections and period locks.
+5. Verify financial reports and audit history.
+6. Add customers, services, invoices and payments.
+7. Add bank file review, matching and reconciliation.
+8. Connect optional Plaid synchronization to the same review workflow.
+9. Verify exports, backup, restoration and end-to-end workflows.
+
+Apply security, audit and data integrity requirements throughout. A requirement is done only when its automated acceptance tests pass. This MVP does not cover full tax or accounting compliance.

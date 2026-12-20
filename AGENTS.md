@@ -6,7 +6,7 @@ Read `README.md`, relevant `docs/requirements/*.md`, `docs/architecture/accounti
 2. Before implementation, identify unresolved assumptions. Ask for decisions when behavior would affect money or ledger correctness.
 3. Write automated acceptance tests for every Given/When/Then scenario.
 4. Keep Plaid-specific logic in `packages/banking`, never in `packages/accounting`.
-5. Use decimal/integer minor-unit money representations, never binary floating point for posted amounts.
+5. Keep quantities and unit prices as exact decimals with up to six decimal places. Round each invoice line half up to currency precision. Store line totals, invoice totals, payments and ledger amounts in integer minor units. Follow the organization’s accounting basis in the accounting invariants. Test both cash and accrual for basis-sensitive changes.
 6. Preserve an audit trail. Posted entries are immutable; correct with reversing entries.
 7. Make imports, webhooks, and posting operations idempotent.
 8. Never log Plaid access tokens, credentials, or sensitive bank payloads.

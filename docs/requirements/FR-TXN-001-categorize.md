@@ -7,12 +7,13 @@ module: transactions
 # Categorize imported bank transaction
 
 ## Goal
-Review an imported bank transaction and assign it to an appropriate ledger account.
+Review a CSV or provider bank transaction and assign it to an appropriate ledger account.
 
 ## Preconditions
 Transaction imported but not yet posted; chart of accounts exists.
 
 ## Rules
+- First check for existing entries (FR-TXN-004) and transfers (FR-TXN-003). Require the bank mapping in FR-BANK-002.
 - User selects a valid active category account, reviews amount/date/payee, and confirms posting.
 - For an expense paid from a linked checking account, debit the expense account and credit checking ledger account.
 - For a deposit, determine its economic nature; do not assume all deposits are income.
@@ -23,7 +24,7 @@ Transaction imported but not yet posted; chart of accounts exists.
 ## Acceptance criteria
 ```gherkin
 Scenario: Categorize software expense
-  Given a posted bank debit of 25.00 USD is imported but unposted in FreeBooks
+  Given a settled bank debit of 25.00 USD is imported but unposted in FreeBooks
   And Checking and Software Expense ledger accounts exist
   When the user confirms Software Expense as the category
   Then a journal entry debits Software Expense 25.00 USD

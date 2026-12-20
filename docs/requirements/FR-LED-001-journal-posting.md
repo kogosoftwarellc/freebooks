@@ -14,7 +14,7 @@ Organization, effective date, description, unique idempotency key, lines with ac
 
 ## Rules
 - Entry must have at least two lines and balance exactly within a currency.
-- Amounts must be positive and exact; each line specifies either debit or credit, not both.
+- Amounts must be positive and exact integer minor units in the organization currency; each line specifies either debit or credit, not both.
 - Account IDs must belong to the same organization and be active.
 - All lines are committed atomically; no partial postings.
 - Repeating the same idempotency key and payload returns the original result; a conflicting payload is rejected.
@@ -29,9 +29,15 @@ Scenario: Post balanced entry
   And total debits equal total credits
 
 Scenario: Reject unbalanced entry
+  Given active Cash and Revenue accounts in a USD organization
   When a user posts a 100.00 USD debit and a 99.00 USD credit
   Then the request fails
   And no journal lines are persisted
+
+Scenario: Conflicting retry
+  Given a 10.00 USD posting succeeded with key "abc"
+  When the same key is reused for a 20.00 USD posting
+  Then the request is rejected and the original posting is unchanged
 
 Scenario: Idempotent retry
   Given a posting with key "payment-123" succeeded
@@ -41,4 +47,4 @@ Scenario: Idempotent retry
 ```
 
 ## Out of scope
-Foreign exchange, tax automation, closing periods.
+Foreign exchange, tax automation and automatic closing entries. FR-LED-004 governs posting locks.

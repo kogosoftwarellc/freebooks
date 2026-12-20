@@ -9,6 +9,8 @@ module: auth
 ## Rules
 Owners manage membership, invitations, settings and organization exports. Full-instance backups require separate instance administrator privileges. Owners and bookkeepers maintain records, post, reverse and reconcile. Viewers have read-only access to books and reports. Enforce permissions on the server. Preserve at least one owner.
 
+Viewers may read bank account summaries, unposted imports, review history and linked entries within their organization. Only owners and bookkeepers may refresh feeds or perform review actions. Enforce these restrictions in the API.
+
 ## Acceptance criteria
 ```gherkin
 Scenario: Read only
@@ -25,4 +27,9 @@ Scenario: Last owner
   Given an organization has one owner
   When that owner tries to remove their own membership
   Then the change is rejected
+
+Scenario: Inspect an unposted import
+  Given a viewer can read an unreviewed import
+  When the viewer attempts exclusion directly through the API
+  Then access is denied and the import remains unreviewed
 ```

@@ -19,6 +19,10 @@ An authorized user can connect a bank through Plaid Link and import recent trans
 - An imported transaction is not automatically a posted ledger entry.
 - Support disconnect and user-visible sync errors; never log secrets.
 
+- Request 90 days of available history on initial sync. Show the requested range and any provider-reported coverage limits.
+- Owners and bookkeepers can refresh a connection from FR-BANK-003. Show progress, coalesce concurrent requests for the same connection and resume from the last committed cursor on retry. Update last success only after completing the sync.
+- Apply FR-TXN-013 to pending items, settlements, changes and removals.
+
 ## Acceptance criteria
 ```gherkin
 Scenario: Initial import
@@ -37,7 +41,12 @@ Scenario: Provider correction
   When Plaid reports it modified or removed
   Then the imported record reflects that status
   And any posted ledger entry remains auditable rather than silently rewritten
+
+Scenario: Concurrent manual refresh
+  Given an initial request for 90 days of history is in progress
+  When a second reviewer requests a refresh of the same connection
+  Then both see the same sync in progress and only one sync runs
 ```
 
 ## Open questions
-How much history to request; pending-to-posted matching; handling changed bank account identifiers; retention and deletion policy.
+Handling changed bank account identifiers; retention and deletion policy.

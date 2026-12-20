@@ -42,6 +42,7 @@ Each linked file defines acceptance scenarios. Implement automated tests under t
 - [FR-AUTH-002 — Organization permissions](FR-AUTH-002-organization-permissions.md)
 - [FR-BANK-001 — Connect bank account and import transactions](FR-BANK-001-plaid-sync.md)
 - [FR-BANK-002 — Bank account mapping](FR-BANK-002-bank-account-mapping.md)
+- [FR-BANK-003 — Bank account overview](FR-BANK-003-bank-account-overview.md)
 - [FR-CRM-001 — Manage customers](FR-CRM-001-customers.md)
 - [FR-DATA-001 — Backup and restore](FR-DATA-001-backup-and-restore.md)
 - [FR-DATA-002 — Financial data export](FR-DATA-002-financial-data-export.md)
@@ -77,6 +78,12 @@ Each linked file defines acceptance scenarios. Implement automated tests under t
 - [FR-TXN-007 — Exclude imports](FR-TXN-007-exclude-imports.md)
 - [FR-TXN-008 — CSV import](FR-TXN-008-csv-import.md) (should)
 - [FR-TXN-009 — Transaction search](FR-TXN-009-transaction-search.md)
+- [FR-TXN-010 — Bank transaction list](FR-TXN-010-bank-transaction-list.md)
+- [FR-TXN-011 — Bank transaction details](FR-TXN-011-transaction-details.md)
+- [FR-TXN-012 — Transaction review workflow](FR-TXN-012-review-workflow.md)
+- [FR-TXN-013 — Bank transaction lifecycle](FR-TXN-013-bank-transaction-lifecycle.md)
+- [FR-TXN-014 — Bulk review actions](FR-TXN-014-bulk-review.md) (should)
+- [FR-TXN-015 — Duplicate detection](FR-TXN-015-duplicate-detection.md) (should)
 
 ### Quality and security requirements
 

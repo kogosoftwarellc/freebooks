@@ -1,6 +1,6 @@
 ---
 id: FR-AUTH-002
-status: proposed
+status: implemented
 priority: must
 module: auth
 ---

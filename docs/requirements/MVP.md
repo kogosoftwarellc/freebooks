@@ -1,6 +1,6 @@
 # FreeBooks MVP
 
-Use this as the implementation and acceptance index. All requirements are proposed. Each must-priority requirement is a release gate. CSV import is recommended for the manual-first milestone. Plaid support is in scope, but connecting a provider is optional. Verify bank review independently with fixtures when no live feed is available.
+Use this as the implementation and acceptance index. Each requirement status is maintained in its frontmatter from `proposed` through `implementing`, `implemented`, and `verified`. Each must-priority requirement is a release gate. CSV import is recommended for the manual-first milestone. Plaid support is in scope, but connecting a provider is optional. Verify bank review independently with fixtures when no live feed is available.
 
 ## End-to-end acceptance
 

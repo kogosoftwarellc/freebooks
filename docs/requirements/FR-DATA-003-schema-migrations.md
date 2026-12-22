@@ -1,6 +1,6 @@
 ---
 id: FR-DATA-003
-status: proposed
+status: verified
 priority: must
 module: data
 ---

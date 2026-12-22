@@ -1,6 +1,6 @@
 ---
 id: FR-BANK-001
-status: proposed
+status: verified
 priority: must
 module: banking
 ---

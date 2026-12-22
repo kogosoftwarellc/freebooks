@@ -1,6 +1,6 @@
 ---
 id: FR-LED-002
-status: proposed
+status: implemented
 priority: must
 module: led
 ---

@@ -1,6 +1,6 @@
 ---
 id: FR-INV-001
-status: proposed
+status: implementing
 priority: must
 module: invoicing
 ---

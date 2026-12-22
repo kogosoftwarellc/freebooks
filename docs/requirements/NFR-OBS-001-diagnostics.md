@@ -1,6 +1,6 @@
 ---
 id: NFR-OBS-001
-status: proposed
+status: implementing
 priority: must
 module: obs
 ---

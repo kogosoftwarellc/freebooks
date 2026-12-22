@@ -1,6 +1,6 @@
 ---
 id: FR-ORG-001
-status: proposed
+status: verified
 priority: must
 module: org
 ---

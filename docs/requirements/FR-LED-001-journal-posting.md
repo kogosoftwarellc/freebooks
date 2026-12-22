@@ -1,6 +1,6 @@
 ---
 id: FR-LED-001
-status: proposed
+status: verified
 priority: must
 module: accounting
 ---

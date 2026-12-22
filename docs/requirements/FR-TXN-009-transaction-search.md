@@ -1,6 +1,6 @@
 ---
 id: FR-TXN-009
-status: proposed
+status: verified
 priority: must
 module: txn
 ---

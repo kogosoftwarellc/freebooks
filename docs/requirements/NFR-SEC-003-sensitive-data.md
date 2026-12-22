@@ -1,6 +1,6 @@
 ---
 id: NFR-SEC-003
-status: proposed
+status: implementing
 priority: must
 module: sec
 ---

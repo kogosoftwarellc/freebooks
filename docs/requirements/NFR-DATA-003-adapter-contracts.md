@@ -1,6 +1,6 @@
 ---
 id: NFR-DATA-003
-status: proposed
+status: implemented
 priority: must
 module: data
 ---

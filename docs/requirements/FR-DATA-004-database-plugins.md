@@ -1,6 +1,6 @@
 ---
 id: FR-DATA-004
-status: proposed
+status: implementing
 priority: must
 module: data
 ---

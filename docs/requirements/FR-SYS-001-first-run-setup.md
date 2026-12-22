@@ -1,6 +1,6 @@
 ---
 id: FR-SYS-001
-status: proposed
+status: verified
 priority: must
 module: sys
 ---

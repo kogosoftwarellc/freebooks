@@ -1,6 +1,6 @@
 ---
 id: FR-SET-001
-status: proposed
+status: verified
 priority: must
 module: set
 ---

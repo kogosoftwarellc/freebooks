@@ -1,6 +1,6 @@
 ---
 id: FR-TXN-001
-status: proposed
+status: verified
 priority: must
 module: transactions
 ---

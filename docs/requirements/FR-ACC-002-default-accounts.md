@@ -1,6 +1,6 @@
 ---
 id: FR-ACC-002
-status: proposed
+status: verified
 priority: must
 module: acc
 ---

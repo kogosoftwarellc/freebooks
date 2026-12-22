@@ -1,6 +1,6 @@
 ---
 id: NFR-SEC-002
-status: proposed
+status: verified
 priority: must
 module: sec
 ---

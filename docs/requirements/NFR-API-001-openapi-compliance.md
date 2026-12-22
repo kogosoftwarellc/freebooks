@@ -1,6 +1,6 @@
 ---
 id: NFR-API-001
-status: proposed
+status: implementing
 priority: must
 module: api
 ---

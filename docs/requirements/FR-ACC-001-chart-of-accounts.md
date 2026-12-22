@@ -1,6 +1,6 @@
 ---
 id: FR-ACC-001
-status: proposed
+status: verified
 priority: must
 module: accounting
 ---

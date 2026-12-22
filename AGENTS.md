@@ -13,6 +13,18 @@ Read `README.md`, relevant `docs/requirements/*.md`, `docs/architecture/accounti
 9. Report changed files, requirement IDs, tests run, and any unresolved gaps.
 10. Never mark a requirement complete merely because code compiles.
 
+## Requirement status gate
+
+The `status` field in every assigned `docs/requirements/*.md` file is part of the implementation contract.
+
+- Allowed statuses are `proposed`, `implementing`, `implemented`, and `verified`.
+- At the start of implementation, change each assigned requirement from `proposed` to `implementing`.
+- After implementation and automated acceptance tests exist for every scenario, change the requirement to `implemented`.
+- Change a requirement to `verified` only after its acceptance tests pass in the relevant test suite and its end-to-end or cross-module behavior passes when applicable.
+- If tests fail, verification is blocked, or a scenario remains unimplemented, leave the requirement at `implementing` (or `implemented` if code is complete but verification is blocked); do not mark it `verified`.
+- Never mark a requirement `implemented` or `verified` solely because code compiles or a task was partially completed.
+- Keep requirement status changes in the same work as the implementation. Report every assigned requirement ID and its final status.
+
 ## Technology conventions
 
 - Use strict TypeScript for application code, packages, and tests.
